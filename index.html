@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ستراك للأعمال الهندسية والإنشائية | STRAC Construction & Engineering</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Tajawal & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#141414',
+            slateDark: '#1e2022',
+            gold: '#c89d45',
+            goldLight: '#e2be6f',
+            stoneLight: '#f7f6f2',
+            stoneBorder: '#e5e1d8',
+          },
+          fontFamily: {
+            arabic: ['Tajawal', 'Inter', 'sans-serif'],
+            latin: ['Inter', 'Tajawal', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --charcoal: #141414;
+      --slate-dark: #1e2022;
+      --gold: #c89d45;
+      --gold-light: #e2be6f;
+      --stone-light: #f7f6f2;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Tajawal', 'Inter', sans-serif;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #1e2022;
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    img, video {
+      max-width: 100%;
+    }
+
+    /* Smooth fade-in animation */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.45s ease forwards;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #141414;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c89d45;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-white text-slateDark selection:bg-gold selection:text-charcoal">
+
+  <!-- ==================== 1. الشريط العلوي (Navbar) ==================== -->
+  <header id="mainNavbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-charcoal/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+      <!-- شعار ستراك -->
+      <a href="#hero" class="flex items-center gap-2 sm:gap-3 group focus:outline-none min-w-0">
+        <div id="navbarLogoContainer" class="flex items-center bg-white/95 px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl shadow-md border border-gold/40 shrink-0">
+          <img id="customLogoImg" src="images/logo.jpg" alt="شعار ستراك" class="h-8 sm:h-10 w-auto object-contain rounded" />
+        </div>
+        <div class="hidden md:block min-w-0">
+          <div class="text-white font-extrabold text-sm tracking-wide truncate" data-i18n="brandFullAr">ستراك للأعمال الهندسية والإنشائية</div>
+          <div class="text-gold text-xs font-semibold tracking-wider font-latin truncate">STRAC CONSTRUCTION &amp; ENGINEERING</div>
+        </div>
+      </a>
+
+      <!-- أزرار التحكم: تبديل اللغة + فتح القائمة الجانبية -->
+      <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <button
+          id="langToggleBtn"
+          type="button"
+          class="min-h-[40px] px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slateDark hover:bg-gold text-white hover:text-charcoal border border-gold/40 transition"
+        >
+          EN
+        </button>
+
+        <button
+          id="openMenuBtn"
+          type="button"
+          class="min-h-[40px] px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gold hover:bg-goldLight text-charcoal transition flex items-center gap-2 shadow-lg shadow-gold/20"
+        >
+          <span data-i18n="menuBtn">القائمة</span>
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== القائمة الجانبية المنبثقة (Overlay Menu) ==================== -->
+  <div id="overlayMenu" class="fixed inset-0 z-50 hidden bg-charcoal/98 backdrop-blur-xl text-white overflow-y-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-8 min-h-screen flex flex-col justify-between gap-10">
+      <div class="flex items-center justify-between border-b border-white/10 pb-5">
+        <div class="flex items-center gap-3">
+          <span class="w-3 h-3 rounded-full bg-gold"></span>
+          <span class="text-xl font-black text-gold">STRAC</span>
+          <span class="text-sm text-gray-300 font-bold">ستراك للأعمال الهندسية والإنشائية</span>
+        </div>
+        <button
+          id="closeMenuBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-white/10 hover:bg-gold text-white hover:text-charcoal font-bold transition flex items-center gap-2"
+        >
+          <span>إغلاق</span>
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center my-auto">
+        <nav class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+          <a href="#hero" class="overlay-nav-link group p-3.5 sm:p-4 rounded-2xl bg-white/5 hover:bg-gold/15 border border-white/10 hover:border-gold/50 transition flex items-center justify-between">
+            <span class="text-base sm:text-xl font-extrabold group-hover:text-gold transition">01. الرئيسية والفيديو</span>
+            <i class="fa-solid fa-arrow-left text-gold opacity-70 group-hover:translate-x-[-4px] transition"></i>
+          </a>
+          <a href="#about" class="overlay-nav-link group p-3.5 sm:p-4 rounded-2xl bg-white/5 hover:bg-gold/15 border border-white/10 hover:border-gold/50 transition flex items-center justify-between">
+            <span class="text-base sm:text-xl font-extrabold group-hover:text-gold transition">02. لمحة عامة</span>
+            <i class="fa-solid fa-arrow-left text-gold opacity-70 group-hover:translate-x-[-4px] transition"></i>
+          </a>
+          <a href="#projects" class="overlay-nav-link group p-3.5 sm:p-4 rounded-2xl bg-white/5 hover:bg-gold/15 border border-white/10 hover:border-gold/50 transition flex items-center justify-between">
+            <span class="text-base sm:text-xl font-extrabold group-hover:text-gold transition">03. المشاريع (6)</span>
+            <i class="fa-solid fa-arrow-left text-gold opacity-70 group-hover:translate-x-[-4px] transition"></i>
+          </a>
+          <a href="#services" class="overlay-nav-link group p-3.5 sm:p-4 rounded-2xl bg-white/5 hover:bg-gold/15 border border-white/10 hover:border-gold/50 transition flex items-center justify-between">
+            <span class="text-base sm:text-xl font-extrabold group-hover:text-gold transition">04. الخدمات</span>
+            <i class="fa-solid fa-arrow-left text-gold opacity-70 group-hover:translate-x-[-4px] transition"></i>
+          </a>
+          <a href="#org-structure" class="overlay-nav-link group p-3.5 sm:p-4 rounded-2xl bg-white/5 hover:bg-gold/15 border border-white/10 hover:border-gold/50 transition flex items-center justify-between">
+            <span class="text-base sm:text-xl font-extrabold group-hover:text-gold transition">05. الهيكل الإداري</span>
+            <i class="fa-solid fa-arrow-left text-gold opacity-70 group-hover:translate-x-[-4px] transition"></i>
+          </a>
+          <a href="#careers" class="overlay-nav-link group p-3.5 sm:p-4 rounded-2xl bg-white/5 hover:bg-gold/15 border border-white/10 hover:border-gold/50 transition flex items-center justify-between">
+            <span class="text-base sm:text-xl font-extrabold group-hover:text-gold transition">06. التوظيف والتدريب</span>
+            <i class="fa-solid fa-arrow-left text-gold opacity-70 group-hover:translate-x-[-4px] transition"></i>
+          </a>
+          <a href="#news" class="overlay-nav-link group p-3.5 sm:p-4 rounded-2xl bg-white/5 hover:bg-gold/15 border border-white/10 hover:border-gold/50 transition flex items-center justify-between">
+            <span class="text-base sm:text-xl font-extrabold group-hover:text-gold transition">07. الأخبار</span>
+            <i class="fa-solid fa-arrow-left text-gold opacity-70 group-hover:translate-x-[-4px] transition"></i>
+          </a>
+          <a href="#footer" class="overlay-nav-link group p-3.5 sm:p-4 rounded-2xl bg-white/5 hover:bg-gold/15 border border-white/10 hover:border-gold/50 transition flex items-center justify-between">
+            <span class="text-base sm:text-xl font-extrabold group-hover:text-gold transition">08. التواصل والموقع</span>
+            <i class="fa-solid fa-arrow-left text-gold opacity-70 group-hover:translate-x-[-4px] transition"></i>
+          </a>
+        </nav>
+
+        <div class="lg:col-span-5 bg-slateDark p-7 rounded-3xl border border-gold/30 space-y-5">
+          <p class="text-gold font-black text-xl">نبني المستقبل .. بمعايير أعلى</p>
+          <p class="text-gray-300 text-sm leading-relaxed">
+            كيان هندسي يجمع بين الإبداع التصميمي والأسس الهندسية السليمة في إدارة البرامج والمشاريع والإشراف على الإنشاءات.
+          </p>
+          <div class="space-y-2 text-sm text-gray-200 border-t border-white/10 pt-4">
+            <div><i class="fa-solid fa-location-dot text-gold ml-2"></i> حي الأندلس، برج الأعمال الهندسي، طرابلس</div>
+            <div><i class="fa-solid fa-envelope text-gold ml-2"></i> info@strac-eng.com</div>
+            <div><i class="fa-solid fa-phone text-gold ml-2"></i> <span dir="ltr">+218 21 360 9900</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-xs text-gray-400 flex flex-wrap justify-between gap-2 border-t border-white/10 pt-4">
+        <span>STRAC Construction &amp; Engineering</span>
+        <span>ستراك للأعمال الهندسية والإنشائية</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. القسم الافتتاحي (Hero Section مع الفيديو الافتتاحي) ==================== -->
+  <section id="hero" class="relative pt-16 sm:pt-20 min-h-[85vh] lg:min-h-[92vh] flex items-center bg-charcoal text-white overflow-hidden">
+    <!-- خلفية بصرية معمارية + الفيديو الافتتاحي -->
+    <div id="heroVisualStage" class="absolute inset-0 z-0">
+      <video
+        id="heroBackgroundVideo"
+        class="w-full h-full object-cover"
+        src="images/videohero.mp4"
+        autoplay
+        muted
+        loop
+        playsinline
+        webkit-playsinline
+        preload="auto"
+      ></video>
+
+      <!-- طبقة تظليل لضمان وضوح النصوص -->
+      <div class="absolute inset-0 bg-gradient-to-l from-charcoal/90 via-charcoal/70 to-charcoal/45"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- النصوص الرئيسية -->
+        <div class="lg:col-span-7 space-y-4 sm:space-y-5 animate-fade-up">
+          <div class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-gold/15 border border-gold/40 text-goldLight text-[11px] sm:text-sm font-bold">
+            <i class="fa-solid fa-compass-drafting"></i>
+            <span data-i18n="heroBadge">STRAC CONSTRUCTION &amp; ENGINEERING</span>
+          </div>
+
+          <h1 class="text-[1.75rem] sm:text-5xl lg:text-6xl font-black leading-tight text-white" data-i18n="heroTitle">
+            ستراك للأعمال الهندسية والإنشائية
+          </h1>
+
+          <p class="text-lg sm:text-2xl font-extrabold text-gold" data-i18n="heroSlogan">
+            نبني المستقبل .. بمعايير أعلى
+          </p>
+
+          <p class="text-gray-200 text-sm sm:text-lg max-w-2xl leading-relaxed" data-i18n="heroDesc">
+            نحوّل الأفكار التصميمية والطموحات المعمارية إلى منشآت واقعية متكاملة في إدارة البرامج، إدارة المشاريع، والإشراف الهندسي على الإنشاءات.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button
+              id="openVideoModalBtn"
+              type="button"
+              class="min-h-[44px] px-5 sm:px-6 py-3 sm:py-3.5 rounded-2xl bg-gold hover:bg-goldLight text-charcoal font-extrabold text-sm sm:text-base transition flex items-center gap-2.5 shadow-xl shadow-gold/25"
+            >
+              <i class="fa-solid fa-play"></i>
+              <span data-i18n="watchVideoBtn">شاهد الفيديو</span>
+            </button>
+
+            <a
+              href="#projects"
+              class="min-h-[44px] px-5 sm:px-6 py-3 sm:py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm sm:text-base border border-white/25 transition flex items-center gap-2"
+            >
+              <span data-i18n="exploreProjectsBtn">استعراض المشاريع</span>
+              <i class="fa-solid fa-arrow-left text-gold"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- بطاقة عرض الفيديو الافتتاحي -->
+        <div class="lg:col-span-5">
+          <div class="bg-slateDark/90 backdrop-blur-md border border-gold/35 rounded-3xl p-4 sm:p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3 gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-9 h-9 rounded-xl bg-gold/20 text-gold flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-film"></i>
+                </span>
+                <div class="min-w-0">
+                  <h2 class="text-sm sm:text-base font-extrabold text-white truncate" data-i18n="videoSlotTitle">الفيديو التعريفي</h2>
+                  <p id="videoStatusLabel" class="text-xs text-goldLight truncate" data-i18n="videoSlotActiveStatus">ستراك للأعمال الهندسية والإنشائية</p>
+                </div>
+              </div>
+              <span class="text-[11px] px-2.5 py-1 rounded-full bg-gold/15 text-gold font-bold shrink-0">HERO VIDEO</span>
+            </div>
+
+            <!-- مشغل الفيديو الافتتاحي التلقائي -->
+            <div id="heroSlotPreviewBox" class="relative rounded-2xl overflow-hidden bg-charcoal border border-white/10 aspect-video">
+              <video
+                id="heroSlotVideoPreview"
+                class="w-full h-full object-cover"
+                src="images/videohero.mp4"
+                autoplay
+                muted
+                loop
+                playsinline
+                webkit-playsinline
+                preload="auto"
+              ></video>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. قسم لمحة عامة (About Overview) ==================== -->
+  <section id="about" class="py-20 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <!-- النص الكامل لسبب تأسيس الشركة -->
+        <div class="lg:col-span-7 space-y-6">
+          <div>
+            <span class="text-gold font-extrabold text-sm tracking-wide">من نحن ورؤيتنا</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-charcoal mt-1 relative inline-block pb-3">
+              لمحة عامة
+              <span class="absolute bottom-0 right-0 w-16 h-1 bg-gold rounded-full"></span>
+            </h2>
+          </div>
+
+          <p class="text-base sm:text-lg text-slateDark font-medium leading-loose bg-stoneLight p-6 rounded-2xl border-r-4 border-gold">
+            تعود فكرة تأسيس الشركة إلى اهتمام مبكر بعالم التصميم والعمارة، نشأ من التأثر بأفلام الرسوم المتحركة التي كانت تعرض تحول الرسومات والتصورات الخيالية إلى واقع ملموس، مما ساهم في تكوين شغف بتحويل الأفكار المرسومة إلى منشآت حقيقية، وجعل الهندسة المعمارية المجال الأقرب لتحقيق هذا الطموح.
+          </p>
+
+          <p class="text-base sm:text-lg text-gray-700 leading-loose">
+            ومن هنا جاءت الرغبة في بناء كيان هندسي يجسد هذه الرؤية، ويجمع بين الإبداع التصميمي والأسس الهندسية السليمة، بحيث يحمل كل مشروع فكرة وهوية وشغفاً ينعكس في تفاصيله. كما تهدف الشركة إلى المساهمة في تطوير قطاع البناء والعمران، وخلق فرص للمهندسين الشباب، وترك أثر إيجابي في المجتمع من خلال دعم المشاريع الخيرية والمساهمة في تحسين المرافق العامة.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <div class="p-4 rounded-2xl bg-stoneLight border border-stoneBorder">
+              <i class="fa-solid fa-pen-ruler text-gold text-xl mb-2"></i>
+              <div class="font-extrabold text-charcoal text-sm">الإبداع التصميمي</div>
+              <div class="text-xs text-gray-600 mt-1">تحويل التصورات إلى هوية معمارية واضحة</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-stoneLight border border-stoneBorder">
+              <i class="fa-solid fa-helmet-safety text-gold text-xl mb-2"></i>
+              <div class="font-extrabold text-charcoal text-sm">الأسس الهندسية</div>
+              <div class="text-xs text-gray-600 mt-1">تطبيق معايير الجودة والسلامة والجدولة</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-stoneLight border border-stoneBorder">
+              <i class="fa-solid fa-seedling text-gold text-xl mb-2"></i>
+              <div class="font-extrabold text-charcoal text-sm">الأثر المجتمعي</div>
+              <div class="text-xs text-gray-600 mt-1">تمكين الشباب ودعم المرافق العامة</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- صورة مبنى شركة ستراك -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-stoneBorder bg-stoneLight">
+            <img id="customHqImg" src="images/company building .jpg" alt="مبنى شركة ستراك" class="w-full h-64 sm:h-[380px] lg:h-[440px] object-cover" />
+            <div class="p-4 sm:p-5 bg-charcoal text-white">
+              <div class="text-xs text-gold font-bold">المقر الرئيسي</div>
+              <div class="font-extrabold text-sm sm:text-base">مبنى ستراك للأعمال الهندسية والإنشائية</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. قسم المشاريع التفاعلي (Projects - 6 مشاريع) ==================== -->
+  <section id="projects" class="py-20 sm:py-24 bg-stoneLight border-y border-stoneBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-gold font-extrabold text-sm">محفظة الأعمال</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-charcoal mt-1 relative inline-block pb-3">
+            المشاريع
+            <span class="absolute bottom-0 right-0 w-16 h-1 bg-gold rounded-full"></span>
+          </h2>
+        </div>
+        <p class="text-gray-600 max-w-xl text-sm sm:text-base leading-relaxed">
+          استعرض المشاريع الستة المعتمدة لدى ستراك، وافتح أي مشروع لمشاهدة جميع زواياه وصوره المختلفة.
+        </p>
+      </div>
+
+      <!-- فلاتر التصنيف -->
+      <div id="projectFilterBar" class="flex flex-wrap gap-2.5 mb-8">
+        <button type="button" data-filter="all" class="proj-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-charcoal text-gold shadow transition">
+          جميع المشاريع (6)
+        </button>
+        <button type="button" data-filter="healthcare" class="proj-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white hover:bg-charcoal text-slateDark hover:text-gold border border-stoneBorder transition">
+          المشاريع الصحية
+        </button>
+        <button type="button" data-filter="media" class="proj-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white hover:bg-charcoal text-slateDark hover:text-gold border border-stoneBorder transition">
+          الاستوديوهات والإعلام
+        </button>
+        <button type="button" data-filter="residential" class="proj-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white hover:bg-charcoal text-slateDark hover:text-gold border border-stoneBorder transition">
+          المباني السكنية
+        </button>
+        <button type="button" data-filter="hospitality" class="proj-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white hover:bg-charcoal text-slateDark hover:text-gold border border-stoneBorder transition">
+          الفنادق والضيافة
+        </button>
+      </div>
+
+      <!-- شبكة بطاقات المشاريع -->
+      <div id="projectsCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. قسم الخدمات (Services) ==================== -->
+  <section id="services" class="py-20 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="text-gold font-extrabold text-sm">ماذا نقدم</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-charcoal mt-1 relative inline-block pb-3">
+          الخدمات
+          <span class="absolute bottom-0 right-0 w-16 h-1 bg-gold rounded-full"></span>
+        </h2>
+        <p class="text-gray-600 mt-4 text-sm sm:text-base leading-relaxed">
+          نسعى في ستراك إلى تحويل الرؤى إلى واقع ملموس من خلال تقديم حلول شاملة لإدارة البرامج والمشاريع والبناء، معتمدين على خبراتنا الواسعة المنطلقة من أسس علمية وتجارب عملية واستخدام أحدث الأساليب والتقنيات في مجال إدارة المشاريع.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+        <!-- 1. إدارة البرامج -->
+        <div class="group rounded-3xl bg-stoneLight hover:bg-charcoal text-slateDark hover:text-white p-7 sm:p-8 border border-stoneBorder hover:border-gold/50 transition-all duration-300 shadow-sm hover:shadow-2xl flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="text-3xl font-black text-gold">01</span>
+              <span class="w-11 h-11 rounded-2xl bg-gold/15 text-gold flex items-center justify-center text-lg">
+                <i class="fa-solid fa-layer-group"></i>
+              </span>
+            </div>
+            <h3 class="text-2xl font-black mb-5">إدارة البرامج</h3>
+            <ul class="space-y-3 text-sm sm:text-base opacity-90">
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold text-xs"></i><span>التقييم الأولي واستراتيجية البرنامج</span></li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold text-xs"></i><span>حوكمة ومتابعة البرنامج</span></li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold text-xs"></i><span>إدارة البرنامج والرقابة</span></li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold text-xs"></i><span>إشراك أصحاب المصلحة</span></li>
+            </ul>
+          </div>
+          <a href="#footer" class="mt-8 inline-flex items-center gap-2 text-gold font-extrabold text-sm hover:gap-3 transition-all">
+            <span>اكتشف المزيد</span>
+            <i class="fa-solid fa-arrow-left"></i>
+          </a>
+        </div>
+
+        <!-- 2. إدارة المشاريع -->
+        <div class="group rounded-3xl bg-stoneLight hover:bg-charcoal text-slateDark hover:text-white p-7 sm:p-8 border border-stoneBorder hover:border-gold/50 transition-all duration-300 shadow-sm hover:shadow-2xl flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="text-3xl font-black text-gold">02</span>
+              <span class="w-11 h-11 rounded-2xl bg-gold/15 text-gold flex items-center justify-center text-lg">
+                <i class="fa-solid fa-cubes"></i>
+              </span>
+            </div>
+            <h3 class="text-2xl font-black mb-5">إدارة المشاريع</h3>
+            <ul class="space-y-3 text-sm sm:text-base opacity-90">
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold text-xs"></i><span>خطة تنفيذ المشروع (BIM)</span></li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold text-xs"></i><span>إدارة التصميم ونمذجة معلومات البناء</span></li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold text-xs"></i><span>مراقبة المشاريع</span></li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold text-xs"></i><span>إدارة النطاق والتكلفة والجداول الزمنية</span></li>
+            </ul>
+          </div>
+          <a href="#footer" class="mt-8 inline-flex items-center gap-2 text-gold font-extrabold text-sm hover:gap-3 transition-all">
+            <span>اكتشف المزيد</span>
+            <i class="fa-solid fa-arrow-left"></i>
+          </a>
+        </div>
+
+        <!-- 3. إدارة / الإشراف على الإنشاءات -->
+        <div class="group rounded-3xl bg-stoneLight hover:bg-charcoal text-slateDark hover:text-white p-7 sm:p-8 border border-stoneBorder hover:border-gold/50 transition-all duration-300 shadow-sm hover:shadow-2xl flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="text-3xl font-black text-gold">03</span>
+              <span class="w-11 h-11 rounded-2xl bg-gold/15 text-gold flex items-center justify-center text-lg">
+                <i class="fa-solid fa-hard-hat"></i>
+              </span>
+            </div>
+            <h3 class="text-2xl font-black mb-5">إدارة / الإشراف على الإنشاءات</h3>
+            <ul class="space-y-3 text-sm sm:text-base opacity-90">
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold text-xs"></i><span>إدارة السلامة</span></li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold text-xs"></i><span>إدارة الجودة</span></li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold text-xs"></i><span>إدارة نطاق العمل</span></li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold text-xs"></i><span>إدارة الجدول الزمني</span></li>
+            </ul>
+          </div>
+          <a href="#footer" class="mt-8 inline-flex items-center gap-2 text-gold font-extrabold text-sm hover:gap-3 transition-all">
+            <span>اكتشف المزيد</span>
+            <i class="fa-solid fa-arrow-left"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. قسم الهيكل الإداري والوظيفي (11 وظيفة + إيميلات فقط بدون صور وبدون شرح) ==================== -->
+  <section id="org-structure" class="py-20 sm:py-24 bg-stoneLight border-y border-stoneBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <span class="text-gold font-extrabold text-sm">التنظيم المؤسسي</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-charcoal mt-1 relative inline-block pb-3">
+          الهيكل الإداري والوظيفي
+          <span class="absolute bottom-0 right-0 w-16 h-1 bg-gold rounded-full"></span>
+        </h2>
+      </div>
+
+      <div id="orgRolesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. قسم التوظيف والتدريب (Careers & Training) ==================== -->
+  <section id="careers" class="py-20 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-gradient-to-br from-charcoal via-slateDark to-charcoal text-white p-8 sm:p-12 lg:p-14 border border-gold/30 shadow-2xl relative overflow-hidden">
+        <div class="max-w-3xl space-y-5 relative z-10">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-gold/15 text-gold text-xs sm:text-sm font-extrabold">
+            التوظيف والتدريب
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black leading-snug">
+            نطمح للوصول إلى آفاق جديدة من التميز
+          </h2>
+          <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+            العمل على أكثر المشاريع تعقيداً وإثارة يتطلب أفضل المواهب. تمنحك ستراك الوصول إلى مشاريع رائدة وتقدم فرصاً للنمو المهني ودعم المهندسين الشباب لدفع مسيرتك نحو آفاق جديدة.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button
+              type="button"
+              onclick="openCareerModal('فرص العمل')"
+              class="px-6 py-3.5 rounded-2xl bg-gold hover:bg-goldLight text-charcoal font-extrabold text-sm sm:text-base transition shadow-lg shadow-gold/20"
+            >
+              فرص العمل
+            </button>
+            <button
+              type="button"
+              onclick="openCareerModal('فرص التدريب التعاوني')"
+              class="px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-gold/40 font-bold text-sm sm:text-base transition"
+            >
+              فرص التدريب التعاوني
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. قسم الأخبار (News Slider 01 / 03) ==================== -->
+  <section id="news" class="py-20 sm:py-24 bg-stoneLight border-t border-stoneBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-gold font-extrabold text-sm">الأخبار والمستجدات</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-charcoal mt-1 relative inline-block pb-3">
+            الأخبار
+            <span class="absolute bottom-0 right-0 w-16 h-1 bg-gold rounded-full"></span>
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="text-lg sm:text-xl font-black text-charcoal bg-white px-4 py-2 rounded-2xl border border-stoneBorder">
+            <span id="newsCounterCurrent" class="text-gold">01</span>
+            <span class="mx-1 text-gray-400">/</span>
+            <span>03</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              id="prevNewsBtn"
+              type="button"
+              aria-label="الخبر السابق"
+              class="w-11 h-11 rounded-2xl bg-white hover:bg-gold text-charcoal border border-stoneBorder transition flex items-center justify-center"
+            >
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <button
+              id="nextNewsBtn"
+              type="button"
+              aria-label="الخبر التالي"
+              class="w-11 h-11 rounded-2xl bg-white hover:bg-gold text-charcoal border border-stoneBorder transition flex items-center justify-center"
+            >
+              <i class="fa-solid fa-arrow-left"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="newsSlideContainer" class="bg-white rounded-3xl p-7 sm:p-10 border border-stoneBorder shadow-sm"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. التذييل (Footer) ==================== -->
+  <footer id="footer" class="bg-charcoal text-gray-300 pt-16 pb-8 border-t border-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <!-- معلومات الشركة والتواصل الوهمي -->
+        <div class="lg:col-span-5 space-y-4">
+          <h3 class="text-xl font-black text-gold">ستراك للأعمال الهندسية والإنشائية</h3>
+          <p class="text-sm text-gray-300 leading-relaxed flex items-start gap-2.5">
+            <i class="fa-solid fa-location-dot text-gold mt-1"></i>
+            <span>حي الأندلس، شارع المعز، برج ستراك الهندسي، الطابق 5، مكتب 504، طرابلس، ليبيا</span>
+          </p>
+          <div class="space-y-2 text-sm">
+            <div><strong class="text-white">البريد الإلكتروني العام:</strong> <a href="mailto:info@strac-eng.com" class="text-goldLight hover:underline">info@strac-eng.com</a></div>
+            <div><strong class="text-white">المشاريع وتطوير الأعمال:</strong> <a href="mailto:projects@strac-eng.com" class="text-goldLight hover:underline">projects@strac-eng.com</a></div>
+            <div><strong class="text-white">الهاتف:</strong> <a href="tel:+218213609900" dir="ltr" class="text-goldLight hover:underline">+218 21 360 9900</a></div>
+          </div>
+        </div>
+
+        <!-- روابط سريعة -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="text-base font-extrabold text-white">روابط سريعة</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#about" class="hover:text-gold transition">لمحة عامة</a></li>
+            <li><a href="#projects" class="hover:text-gold transition">المشاريع</a></li>
+            <li><a href="#services" class="hover:text-gold transition">الخدمات</a></li>
+            <li><a href="#org-structure" class="hover:text-gold transition">الهيكل الإداري</a></li>
+            <li><a href="#careers" class="hover:text-gold transition">التوظيف والتدريب</a></li>
+            <li><a href="#news" class="hover:text-gold transition">الأخبار</a></li>
+          </ul>
+        </div>
+
+        <!-- التواصل الاجتماعي وملف الشركة -->
+        <div class="lg:col-span-4 space-y-4">
+          <h4 class="text-base font-extrabold text-white">تواصل معنا</h4>
+          <div class="flex items-center gap-2.5">
+            <a href="#footer" aria-label="LinkedIn" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-gold text-white hover:text-charcoal flex items-center justify-center transition">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+            <a href="#footer" aria-label="YouTube" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-gold text-white hover:text-charcoal flex items-center justify-center transition">
+              <i class="fa-brands fa-youtube"></i>
+            </a>
+            <a href="#footer" aria-label="X" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-gold text-white hover:text-charcoal flex items-center justify-center transition">
+              <i class="fa-brands fa-x-twitter"></i>
+            </a>
+            <a href="#footer" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-gold text-white hover:text-charcoal flex items-center justify-center transition">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+          </div>
+          <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+            إذا كانت لديك الخبرة والطموح في القطاع الهندسي والإنشائي، نسعد بتواصلك معنا.
+          </p>
+          <button
+            id="profileDownloadBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-gold hover:bg-goldLight text-charcoal font-extrabold text-xs sm:text-sm transition inline-flex items-center gap-2"
+          >
+            <i class="fa-solid fa-file-lines"></i>
+            <span>الملف التعريفي لشركة ستراك</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+        <div>© 2026 STRAC Construction &amp; Engineering — جميع الحقوق محفوظة.</div>
+        <div class="flex items-center gap-3">
+          <a href="#footer" class="hover:text-gold">سياسة الخصوصية</a>
+          <span>/</span>
+          <a href="#footer" class="hover:text-gold">الشروط والأحكام</a>
+          <span>/</span>
+          <a href="#footer" class="hover:text-gold">معايير الجودة والسلامة</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== نافذة مشغل الفيديو المنبثقة (Video Modal) ==================== -->
+  <div id="videoModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-slateDark border border-gold/40 rounded-3xl max-w-4xl w-full p-5 sm:p-7 text-white relative animate-fade-up">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10 mb-5">
+        <div>
+          <h3 class="text-lg sm:text-xl font-black text-gold">فيديو ستراك التعريفي</h3>
+          <p class="text-xs text-gray-300">نبني المستقبل .. بمعايير أعلى</p>
+        </div>
+        <button id="closeVideoModalBtn" type="button" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-gold text-white hover:text-charcoal flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden bg-charcoal border border-white/10 aspect-video flex items-center justify-center">
+        <video id="modalVideoElement" src="images/videohero.mp4" class="w-full h-full object-contain" controls playsinline webkit-playsinline preload="metadata"></video>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة تفاصيل المشروع ومعرض الصور ==================== -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-8 text-slateDark relative animate-fade-up">
+      <div class="flex justify-end mb-2">
+        <button id="closeProjectModalBtn" type="button" aria-label="إغلاق" class="w-10 h-10 rounded-xl bg-stoneLight hover:bg-gold text-charcoal flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="projectModalContent"></div>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة التقديم على الوظائف / التدريب ==================== -->
+  <div id="careerModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-8 text-slateDark relative animate-fade-up">
+      <div class="flex items-center justify-between pb-4 border-b border-stoneBorder mb-5">
+        <h3 id="careerModalTitle" class="text-xl font-black text-charcoal">التقديم على فرص العمل</h3>
+        <button id="closeCareerModalBtn" type="button" class="w-9 h-9 rounded-xl bg-stoneLight hover:bg-gold text-charcoal flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="careerApplicationForm" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-extrabold mb-1.5">الاسم الكامل *</label>
+            <input type="text" required placeholder="الاسم الثلاثي" class="w-full px-4 py-2.5 rounded-xl border border-stoneBorder focus:border-gold focus:outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold mb-1.5">البريد الإلكتروني *</label>
+            <input type="email" required placeholder="name@example.com" class="w-full px-4 py-2.5 rounded-xl border border-stoneBorder focus:border-gold focus:outline-none text-sm" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-extrabold mb-1.5">رقم الهاتف *</label>
+            <input type="tel" required placeholder="+218 9X XXX XXXX" class="w-full px-4 py-2.5 rounded-xl border border-stoneBorder focus:border-gold focus:outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold mb-1.5">التخصص الهندسي / الأكاديمي *</label>
+            <input type="text" required placeholder="هندسة معمارية / مدنية..." class="w-full px-4 py-2.5 rounded-xl border border-stoneBorder focus:border-gold focus:outline-none text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold mb-1.5">الجامعة / جهة العمل الحالية *</label>
+          <input type="text" required placeholder="اسم الجامعة أو المؤسسة" class="w-full px-4 py-2.5 rounded-xl border border-stoneBorder focus:border-gold focus:outline-none text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold mb-1.5">السيرة الذاتية (ملف PDF أو مستند)</label>
+          <input type="file" accept=".pdf,.doc,.docx" class="w-full px-3 py-2 rounded-xl border border-stoneBorder text-xs bg-stoneLight" />
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-2xl bg-gold hover:bg-goldLight text-charcoal font-black text-sm transition">
+          إرسال الطلب
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- صندوق رسائل تنبيه أنيق بديل لـ alert() -->
+  <div id="toastBanner" class="fixed bottom-5 left-5 z-[60] hidden max-w-sm bg-charcoal text-white border border-gold/50 px-5 py-3.5 rounded-2xl shadow-2xl text-xs sm:text-sm font-bold items-center gap-3">
+    <i class="fa-solid fa-circle-check text-gold text-base"></i>
+    <span id="toastMessageText">تم التحديث بنجاح</span>
+  </div>
+
+<script src="main.js"></script>
+</body>
+</html>
